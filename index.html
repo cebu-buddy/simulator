@@ -62,6 +62,30 @@ input[type=search]{margin-bottom:8px;min-height:44px;font-size:15px}
 details{container-type:inline-size;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:0 12px}
 .slink{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--mint);border:1.5px solid var(--mint-d);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink)}
 .slink[hidden]{display:none}
+.shead{display:flex;align-items:stretch;margin-top:10px}
+.shead .slink{flex:1;margin-top:0;min-width:0}
+.shead:has(> .spic[hidden] + .slink[hidden]){display:none}
+.spic{display:block;flex:0 0 42%;width:42%;aspect-ratio:4/3;object-fit:cover;background:var(--mint)}
+.spic[hidden]{display:none}
+.slink .go{display:none}
+/* 写真がある学校: 写真に学校名と「学校詳細を見る」を重ねた1枚のカード（B案） */
+.shead.has-pic{position:relative;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(61,38,19,.12)}
+.shead.has-pic .spic{flex:none;width:100%;aspect-ratio:2/1}
+.shead.has-pic .slink{position:absolute;left:0;right:0;bottom:0;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:10px;border:0;border-radius:0;padding:36px 12px 10px 14px;background:linear-gradient(to top,rgba(30,20,10,.8),rgba(30,20,10,0))}
+.shead.has-pic .slink:hover{background:linear-gradient(to top,rgba(30,20,10,.88),rgba(30,20,10,0))}
+.shead.has-pic .slink .ic,.shead.has-pic .slink .ar,.shead.has-pic .slink .tx small{display:none}
+.shead.has-pic .slink .tx{flex:1;min-width:0}
+.shead.has-pic .slink .tx b{color:#fff;font-size:18px;line-height:1.3;white-space:normal;overflow:visible;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.shead.has-pic .slink .go{display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--teal-d);font-size:13px;font-weight:700;line-height:1;padding:8px 11px 8px 13px;border-radius:999px;white-space:nowrap;flex:none;transition:background .2s}
+.shead.has-pic .slink:hover .go{background:var(--mint)}
+.shead{container-type:inline-size}
+@container (max-width:320px){
+  .shead.has-pic .slink{padding:28px 10px 9px 12px;gap:8px}
+  .shead.has-pic .slink .tx b{font-size:15px}
+  .shead.has-pic .slink .go{font-size:12px;padding:7px 9px 7px 11px}
+}
+body.picked #s1 > .lab,body.picked #filter,body.picked #school{display:none}
+body.picked #s1 .shead{margin-top:0}
 .slink:hover{background:#DCEFED}
 .slink .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
 .slink .tx{flex:1;min-width:0;line-height:1.4}
@@ -657,8 +681,8 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
       <label class="lab" for="school"><i>1</i>学校を選ぶ</label>
       <input type="search" id="filter" placeholder="学校名で絞り込む（例: CIA）" aria-label="学校名で絞り込む" autocomplete="off">
       <select id="school"></select>
+      <div class="shead"><img id="schoolPic" class="spic" alt="" hidden decoding="async"><a class="slink" id="schoolLink" href="#" target="_blank" rel="noopener" hidden><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg></span><span class="tx"><small>学校の特徴・コース・部屋を詳しく見る</small><b id="schoolLinkName"></b></span><span class="ar" aria-hidden="true">›</span><span class="go">学校詳細を見る<span aria-hidden="true">›</span></span></a></div>
       <p class="rate" id="famHint" hidden></p>
-      <a class="slink" id="schoolLink" href="#" target="_blank" rel="noopener" hidden><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg></span><span class="tx"><small>学校の特徴・コース・部屋を詳しく見る</small><b id="schoolLinkName"></b></span><span class="ar" aria-hidden="true">›</span></a>
     </div>
     <div class="step" id="s2" hidden>
       <label class="lab" for="weeks"><i>2</i>期間（週数）</label>
@@ -695,7 +719,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     <a class="btn line" id="cmpLine" target="_blank" rel="noopener">見積詳細をLINEで聞く</a>
   </section>
 
-  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-11-26 時点</p>
+  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-11-29 時点</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -889,8 +913,11 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
   function detailLink(s) { var u = pageUrl(s.key); return u ? '<a class="dl" href="' + u + '" target="_blank" rel="noopener">学校詳細 ›</a>' : ""; }
   function renderSchoolLink() {
     var a = $id("schoolLink"), u = sel.key && !LOCK ? pageUrl(sel.key) : "";
+    var pic = $id("schoolPic"), im = sel.key && !LOCK ? imgOf(sel.key) : "";   // 選んだ学校の写真。学校ページの埋め込み（LOCK）では出さない
+    pic.hidden = !im; pic.parentNode.classList.toggle("has-pic", !!im);
+    if (im) { if (pic.getAttribute("src") !== im) pic.src = im; pic.alt = label(sel) + "の写真"; } else { pic.removeAttribute("src"); }
     a.hidden = !u;
-    if (u) { a.href = u; $id("schoolLinkName").textContent = label(sel) + "の学校詳細ページ"; }
+    if (u) { a.href = u; $id("schoolLinkName").textContent = im ? label(sel) : label(sel) + "の学校詳細ページ"; }
   }
   function renderTitle() {
     if (finderOn) { $id("ttl").textContent = "あなたに合う留学費用を、3ステップで"; $id("sub").textContent = "エリア・期間・予算を選ぶと、合う学校と費用の目安が出ます。"; return; }
@@ -1046,8 +1073,13 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     h += '<p class="fnote"><button type="button" class="linkbtn" data-k="direct">学校名から直接選ぶ ›</button></p>';
     $id("finderBody").innerHTML = h;
   }
-  function enterFinder() { finderOn = true; sel = {}; document.body.classList.add("finding"); $id("finder").hidden = false; $id("backf").hidden = true; update(); }
-  function leaveFinder(s) { finderOn = false; sel = s; document.body.classList.remove("finding"); $id("finder").hidden = true; $id("backf").hidden = false; $id("filter").value = ""; renderSchools(); update(); window.scrollTo(0, 0); }
+  // 学校さがしから学校を選んで来たときは「学校を選ぶ」の欄を隠し、写真と学校名だけ見せる（番号は1つずつ繰り上げる）
+  function setPicked(on) {
+    document.body.classList.toggle("picked", on);
+    document.querySelectorAll(".step .lab i").forEach(function (el) { if (!el.dataset.n) el.dataset.n = el.textContent; el.textContent = on ? Math.max(1, +el.dataset.n - 1) : el.dataset.n; });
+  }
+  function enterFinder() { finderOn = true; sel = {}; document.body.classList.add("finding"); setPicked(false); $id("finder").hidden = false; $id("backf").hidden = true; update(); }
+  function leaveFinder(s) { finderOn = false; sel = s; document.body.classList.remove("finding"); setPicked(true); $id("finder").hidden = true; $id("backf").hidden = false; $id("filter").value = ""; renderSchools(); update(); window.scrollTo(0, 0); }
   $id("finder").addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v"), pk = b.getAttribute("data-pick");
@@ -1097,7 +1129,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
   }
   renderSchools();
   if (FINDER) {
-    if (fromUrl.key) $id("backf").hidden = false;   // 共有されたリンクから開いたときも、条件から探し直せる
+    if (fromUrl.key) { $id("backf").hidden = false; setPicked(true); }   // 共有されたリンクから開いたときも、条件から探し直せる
     else { finderOn = true; document.body.classList.add("finding"); $id("finder").hidden = false; fetchLowRate(); }
   }
   update();
