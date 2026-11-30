@@ -7,12 +7,12 @@
 <meta name="description" content="学校・期間・コース・部屋タイプを選ぶだけで、セブ島留学の費用の目安がすぐ分かります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
 <style>
 :root{
   --teal:#49B0A8; --teal-d:#3A938C; --mint:#E7F4F3; --mint-d:#86C7C2; --pink:#E76874; --ink:#3D2613;
   --cream:#FFFCF6; --card:#fff; --line:#E9E2D6; --muted:#7a6a5a;
-  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  --font:"m-plus-rounded-2p","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -22,6 +22,9 @@ body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,
 .hero .sun{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE9A8,#FFC55C);box-shadow:0 0 0 6px rgba(255,197,92,.22)}
 .hero h1{font-size:20px;line-height:1.35;margin:0}
 .hero p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+body.embed .hero{display:none}
+body.embed .wrap{padding-top:4px!important;padding-bottom:8px!important}
+html:has(body.embed),body.embed{background:transparent}   /* 埋め込むときは、ページの背景にそのままなじませる */
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 6px 18px rgba(58,147,140,.08)}
 .step{margin-bottom:16px}
 .step[hidden]{display:none}
@@ -159,46 +162,131 @@ details .rows{margin-top:0;padding-bottom:6px}
 /* ---- 学校さがし（ステップ式の入口。?mode=finder） ---- */
 body.finding .layout,body.finding .cmpbar,body.finding .cmp{display:none}
 .finder[hidden],.backf[hidden]{display:none}
-.finder{padding:16px 14px 18px}
-.fsec{position:relative;padding-left:34px;padding-bottom:6px}
-.fsec>.fq{margin-left:-34px}
-.fsec::before{content:"";position:absolute;left:10.5px;top:30px;bottom:-14px;width:3px;border-radius:2px;background:var(--mint);transform-origin:top;transition:background .3s}
-.fsec.d::before{background:var(--teal)}
-.fsec:last-of-type::before,.fsec:not(:has(~ .fsec))::before{display:none}
-.fsec.in{animation:fsecIn .35s ease both}
-.fsec.grow::before{animation:fbarIn .45s ease both}
-@keyframes fsecIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@keyframes fbarIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.fsec.in,.fsec.grow::before{animation:none}}
-.fq{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:16px 0 8px}
-.fq:first-of-type{margin-top:0}
-.fq i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;display:grid;place-items:center}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
-.fb2{font:inherit;text-align:center;background:#fff;color:var(--teal-d);border:2px solid var(--mint-d);border-radius:14px;padding:10px 6px;min-height:52px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
-.fb2 b{display:block;font-size:15px;font-weight:700;line-height:1.3}
-.fb2 small{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:1px}
+.finder{background:#fff;border:0;border-radius:34px 0 34px 0;box-shadow:0 10px 28px rgba(61,38,19,.07);padding:22px 18px 26px}
+.fsearch{background:#F4FAF9;border-radius:18px 0 18px 0;padding:16px}
+.fsearch label{display:block;font-size:14px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.fsbox{position:relative}
+.fsbox svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--teal-d);pointer-events:none}
+.fsbox input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid #CFE6E3;border-radius:999px;padding:12px 16px 12px 44px;min-height:52px;-webkit-appearance:none;appearance:none}
+.fsbox input::placeholder{color:#A89A8B}
+.fsbox input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(73,176,168,.18)}
+.fsl{list-style:none;margin:8px 0 0;padding:6px;border:1px solid #E6DFD3;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(61,38,19,.08)}
+.fsl[hidden],.fpick[hidden]{display:none}
+.fsl button{display:flex;flex-direction:column;align-items:flex-start;width:100%;font:inherit;font-size:14px;font-weight:500;text-align:left;color:var(--ink);background:none;border:0;border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer}
+.fsl button small{font-size:11px;color:var(--muted)}
+.fsl button:hover,.fsl button:focus-visible,.fsl button.on{background:var(--mint);outline:none}
+.fsl .none{font-size:13px;color:var(--muted);padding:10px 12px;line-height:1.6}
+.fpick{margin-top:12px;background:#fff;border:2px solid var(--teal);border-radius:20px 0 20px 0;overflow:hidden}
+.fwk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 2px}
+.fwk button{font:inherit;font-size:12px;font-weight:700;border:2px solid #CFE6E3;background:#fff;color:var(--teal-d);border-radius:999px;min-height:36px;padding:0 4px;cursor:pointer}
+.fwk button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.fclr{margin-left:auto;font:inherit;font-size:12px;color:var(--muted);background:none;border:0;min-height:36px;cursor:pointer}
+.for{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:var(--muted);margin:26px 0 24px}
+.for::before,.for::after{content:"";flex:1;height:1px;background:#E6DFD3}
+.fstep{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+.fnum{display:flex;flex-direction:column;align-items:center}
+.fnum i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center}
+.fnum::after{content:"";flex:1;width:3px;border-radius:2px;background:var(--teal);margin:6px 0}
+.fstep.last .fnum::after{display:none}
+.fbody{min-width:0;padding-bottom:34px}
+.fstep.last .fbody{padding-bottom:0}
+.fh{margin:3px 0 14px;font-size:17px;font-weight:700;line-height:1.5}
+.fh small{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}
+.fsub{margin:-10px 0 14px;font-size:12px;line-height:1.7;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fgrid.fper{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fb2{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;padding:10px 6px;border-radius:20px 0 20px 0;border:2px solid #CFE6E3;background:#fff;color:var(--teal-d);text-align:center;word-break:keep-all;overflow-wrap:anywhere;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.fper .fb2{min-height:52px}
+.fb2 b{font-size:15px;font-weight:700;line-height:1.35}
+.fb2 small{font-size:11px;font-weight:500;opacity:.8}
+.fb2 .ym{font-size:12px;font-weight:700;letter-spacing:.12em;line-height:1.2;opacity:.85}
 .fb2[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.fb2[aria-pressed=true] small{color:#fff}
 .fb2[disabled]{opacity:.45;cursor:default}
-@media (hover:hover){.fb2:not([aria-pressed=true]):not([disabled]):hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(58,147,140,.18);background:var(--mint)}}
-.fnote{font-size:12px;color:var(--muted);margin:10px 0 0}
-.fmsg{margin-top:12px;padding:14px;border-radius:14px;background:var(--mint);font-size:14px}
-.fres{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
-.fc{display:flex;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
-@media (hover:hover){.fc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(58,147,140,.16)}}
-.fi{flex:none;width:118px;background:var(--mint) center/cover no-repeat}
-.fbd{flex:1;min-width:0;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.fa{align-self:flex-start;font-size:11px;font-weight:700;color:var(--teal-d);background:var(--mint);border-radius:999px;padding:1px 9px}
-.fn{font-size:15px;font-weight:700;line-height:1.35}
-.fp{font-size:19px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
-.fp small{font-size:12px;font-weight:700;color:var(--teal-d);margin-right:4px}
-.fs{font-size:11px;color:var(--muted);line-height:1.5}
-.fbtn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.fpk{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--pink);border:0;border-radius:999px;padding:7px 14px;min-height:34px;cursor:pointer}
-.fdl{font-size:12px;color:var(--teal-d);text-decoration:none}
-.fdl:hover{text-decoration:underline}
-@media (min-width:520px){.fres{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.fc{flex-direction:column}.fi{width:auto;height:130px}}
-@media (prefers-reduced-motion:reduce){.fb2,.fc{transition:none}.fb2:hover,.fc:hover{transform:none}}
+@media (hover:hover){.fb2:not([disabled]):hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(58,147,140,.16)}}
+.fresh{margin-top:34px;padding-top:26px;border-top:1px dashed #E0D8CA}
+.frh{margin:0 0 4px;font-size:19px;font-weight:700}
+.frh span{color:var(--teal-d);font-size:24px}
+.frh small{font-size:13px;color:var(--muted);font-weight:500;margin-left:8px}
+.fcond{margin:0 0 16px;font-size:12px;color:var(--muted)}
+.fmsg{margin:0 0 14px;padding:16px;border-radius:14px;background:#F4FAF9;font-size:13px;line-height:1.8}
+.fres{display:grid;grid-template-columns:1fr;gap:14px}
+.fc{background:#fff;border:1px solid #ECE6DC;border-radius:20px 0 20px 0;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+@media (hover:hover){.fc:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(61,38,19,.10)}}
+.fimg{display:block;width:100%;height:130px;object-fit:cover;background:var(--mint)}
+.fimg.noimg{display:grid;place-items:center;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--teal-d);background:repeating-linear-gradient(135deg,#E7F4F3 0 10px,#F1F9F8 10px 20px)}
+.fbd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.fas{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fa,.ftg{font-size:11px;font-weight:700;border-radius:999px;padding:1px 10px}
+.ftg{color:#7A5410;background:#FFF1C9}
+.fnr{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
+.fn{margin:0;font-size:17px;font-weight:700;line-height:1.4;min-width:0}
+.fdl{flex:none;font-size:12px;color:var(--teal-d);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fp{margin:0;font-size:24px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.fp small{font-size:12px;color:var(--teal-d);margin-right:6px}
+.fp .t{font-size:13px;color:inherit;margin:0}
+.fs{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.fs .l{color:#9A8B7A}
+.fgo{margin-top:auto;padding-top:10px}
+.fpk{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-radius:999px;background:var(--teal-d);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s ease}
+.fpk:hover{background:#2F7C76}
+.fmore{text-align:center;margin:20px 0 0}
+.fmore button{width:100%;font:inherit;font-weight:700;font-size:15px;color:var(--teal-d);background:#fff;border:2px solid var(--teal);border-radius:999px;min-height:52px;padding:0 34px;cursor:pointer}
+.fnotes{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 4px;font-size:11px;line-height:1.75;color:var(--muted)}
+.fnotes dt{margin:0;white-space:nowrap}
+.fnotes dd{margin:0}
+@media (min-width:600px){
+  .fres{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .fgrid.farea,.fgrid.ftier{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fgrid.fper{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .fmore button{width:auto}
+  .fnotes{font-size:12px}
+  .fpick{display:grid;grid-template-columns:200px minmax(0,1fr)}
+  .fpick .fimg{height:100%;min-height:160px}
+  .fwk{display:flex;flex-wrap:wrap}
+  .fwk button{min-width:52px;padding:0 12px;font-size:13px}
+  .fpick .fpk{display:inline-flex;width:auto;padding:0 28px}
+}
+@media (min-width:860px){
+  .finder{border-radius:46px 0 46px 0;padding:44px 52px 48px}
+  .fsearch{border-radius:20px 0 20px 0;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .fsearch label{margin:0;font-size:15px;white-space:nowrap}
+  .fsbox{flex:1 1 320px}
+  .fsbox input{padding:14px 20px 14px 48px;min-height:54px}
+  .fsbox svg{left:18px}
+  .fsl,.fpick{flex:1 1 100%;margin-top:0}
+  .fsl button{flex-direction:row;justify-content:space-between;align-items:center;font-size:15px;padding:10px 14px}
+  .fsl button small{font-size:12px}
+  .fpick{grid-template-columns:220px minmax(0,1fr)}
+  .for{font-size:14px;margin:34px 0 30px;gap:16px}
+  .fstep{grid-template-columns:44px minmax(0,1fr);column-gap:20px}
+  .fnum i{width:40px;height:40px;font-size:18px}
+  .fnum::after{margin:8px 0}
+  .fbody{padding-bottom:44px}
+  .fh{margin:6px 0 18px;font-size:20px}
+  .fh small{font-size:13px;margin-left:10px}
+  .fsub{margin:-12px 0 18px;font-size:13px}
+  .fgrid{gap:12px}
+  .fgrid.farea{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fgrid.fper{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+  .fgrid.ftier{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .fb2,.fper .fb2{min-height:76px;padding:10px 8px}
+  .fb2 b{font-size:17px;line-height:1.3}
+  .fb2 small{font-size:12px}
+  .fresh{margin-top:48px;padding-top:36px}
+  .frhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .frh{margin:0;font-size:22px}
+  .frh span{font-size:28px}
+  .frh small{font-size:14px}
+  .fcond{margin:0;font-size:13px}
+  .fres{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .fimg{height:160px}
+  .fbd{padding:18px 20px 20px;gap:6px}
+  .fn{font-size:18px}
+  .fp{font-size:26px}
+  .fa,.ftg{font-size:12px;padding:2px 12px}
+  .fnotes{margin-top:24px}
+}
+@media (prefers-reduced-motion:reduce){.fb2,.fc,.fpk{transition:none}.fb2:hover,.fc:hover{transform:none}}
 .linkbtn{font:inherit;font-size:13px;color:var(--teal-d);background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer;min-height:40px}
 .backf{margin:0 0 12px}
 .backf .btn{display:inline-block;padding:8px 16px;min-height:40px;font-size:14px}
@@ -579,7 +667,7 @@ const SimCore = (() => {
   }
 
   const AREA_GROUPS = [
-    { id: "cebu", label: "セブ市", areas: ["セブ"] },
+    { id: "cebu", label: "セブ島", areas: ["セブ"] },
     { id: "mactan", label: "マクタン島", areas: ["マクタン"] },
     { id: "clark", label: "クラーク", areas: ["クラーク"] },
     { id: "baguio", label: "バギオ", areas: ["バギオ"] },
@@ -587,23 +675,17 @@ const SimCore = (() => {
   ];
   const areaGroupOf = (env, key) => { const a = env.SCHOOLS[key].area, g = AREA_GROUPS.find(x => x.areas && x.areas.includes(a)); return g ? g.id : "other"; };
 
-  const PERIODS = [
-    { id: "w1", label: "1〜2週", min: 1, max: 2, rep: 2 },
-    { id: "w3", label: "3〜4週", min: 3, max: 4, rep: 4 },
-    { id: "w5", label: "5〜8週", min: 5, max: 8, rep: 8 },
-    { id: "w9", label: "9〜12週", min: 9, max: 12, rep: 12 },
-    { id: "w13", label: "13〜16週", min: 13, max: 16, rep: 16 },
-    { id: "w17", label: "17週以上", min: 17, max: Infinity, rep: 24 }
-  ];
-
-  const BUDGETS = { w1: [10, 15, 20, 30], w3: [20, 30, 40, 50, 60], w5: [40, 60, 80, 100], w9: [60, 80, 100, 120, 150], w13: [80, 100, 120, 150, 200], w17: [100, 150, 200, 250, 300] };
+  const PERIODS = [1, 2, 3, 4, 8, 12, 16, 20, 24].map(w => ({ id: "w" + w, label: w + "週", min: w, max: w, rep: w }));
   const COMMUTE_RE = /通学|宿泊なし|寮に住まない/;
   const campusIdOf = (env, key) => { const s = env.SCHOOLS[key], cs = env.fn.campusesOf(s); return s.startCampus || (cs[0] && cs[0].id) || null; };
   const searchable = (env, today) => listChoices(env, today).filter(c => !isFamily(c.key));
 
   function areaCounts(env, today) {
     const out = { all: 0 }; AREA_GROUPS.forEach(g => { out[g.id] = 0; });
-    searchable(env, today).forEach(c => { out[areaGroupOf(env, c.key)]++; out.all++; });
+    searchable(env, today).forEach(c => {
+      if (!getWeeks(env, { key: c.key, campusId: c.campusId }, today).some(w => PERIODS.some(p => p.rep === w))) return;
+      out[areaGroupOf(env, c.key)]++; out.all++;
+    });
     return out;
   }
 
@@ -662,7 +744,7 @@ const SimCore = (() => {
   function loadLast(storage) { try { const j = JSON.parse(storage.getItem(LAST_KEY)); return j && typeof j === "object" ? j : null; } catch (e) { return null; } }
   function saveLast(storage, sel) { try { storage.setItem(LAST_KEY, JSON.stringify(sel)); } catch (e) {   } }
 
-  return { DISCOUNT_RATE, PHP_YEN, EXCLUDE_KEYS, FAMILY_KEYS, FAMILY_SIBLINGS, AREA_GROUPS, PERIODS, BUDGETS, areaGroupOf, areaCounts, weekFor, cheapest, findSchools, shortName, MINOR_RE, NOT_SOLO_RE, listChoices, isEligible, getOptions, getRooms, getWeeks, needsRate, fixedRateOf, quote, parseParams, loadLast, saveLast, LAST_KEY };
+  return { DISCOUNT_RATE, PHP_YEN, EXCLUDE_KEYS, FAMILY_KEYS, FAMILY_SIBLINGS, AREA_GROUPS, PERIODS, areaGroupOf, areaCounts, weekFor, cheapest, findSchools, shortName, MINOR_RE, NOT_SOLO_RE, listChoices, isEligible, getOptions, getRooms, getWeeks, needsRate, fixedRateOf, quote, parseParams, loadLast, saveLast, LAST_KEY };
 })();
 if (typeof module !== "undefined") module.exports = SimCore;
 
@@ -678,7 +760,16 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     </div>
   </header>
 
-  <section class="card finder" id="finder" hidden aria-label="学校をさがす"><div id="finderBody"></div></section>
+  <section class="card finder" id="finder" hidden aria-label="学校をさがす">
+    <div class="fsearch" role="search">
+      <label for="fsq">学校が決まっている方</label>
+      <div class="fsbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="fsq" type="search" placeholder="学校名（例: パインス）" autocomplete="off" enterkeyhint="search" aria-controls="fsl" aria-autocomplete="list" aria-expanded="false"></div>
+      <ul id="fsl" class="fsl" hidden></ul>
+      <div id="fpick" class="fpick" hidden></div>
+    </div>
+    <p class="for">または、条件から探す</p>
+    <div id="finderBody"></div>
+  </section>
   <p class="backf" id="backf" hidden><button type="button" class="btn ghost" id="backFinder">‹ 条件を選び直す</button></p>
 
   <div class="layout">
@@ -726,7 +817,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     <a class="btn line" id="cmpLine" target="_blank" rel="noopener">見積詳細をLINEで聞く</a>
   </section>
 
-  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-11-29 時点</p>
+  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-11-30 時点</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -916,6 +1007,14 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     return qt.ok ? { st: "ok", qt: qt } : { st: "invalid" };
   }
   var SCHOOL_PAGE = {CIA:"cia",CPILS:"cpils",THREE_D:"3d-academy",AJ:"aj-eco",BCEBU:"bcebu",COCO:"boracay-coco-english",BRILLIANT:"brilliant-cebu",BRILLIANT_FAM:"brilliant-cebu",CBEA:"cbea",CBOA:"cboa",PINES:"pines",CELLA_PREMIUM:"cella-premium",CELLA_UNI:"cella-uni",CG_SPARTA:"cg-sparta",CG_BANILAD:"cg-banilad",CIEC:"ciec",CIP:"cip",CLC:"clc",CPI:"cpi",CWA:"curious-world",EROOM:"eroom",EG:"eg-academy",APIBECI_EOP:"beci-coffee",APIBECI_SPARTA:"beci-sparta",APIBECI_CITY:"beci-city",EF1:"english-fella1",EF2:"english-fella2",EVLM:"ev-academy-lamer",EVLM_FAMILY:"ev-academy-lamer",EV:"ev-academy",FEGC:"first-english",GLC:"glc",IBREEZE_MAIN:"ibreeze",IBREEZE_PRIME:"ibreeze-prime",IMS:"ims",WE_DORM:"we-academy",WE_NR:"we-academy",JIC_CHALLENGER:"jic-main",JIC_PREMIUM:"jic-premium",MERISE:"merise",MK:"mk-education",MONOL_MAIN:"monol",MONOL_SPARTA:"monol",PHILINTER:"philinter",PILA:"pila",PILA_FAM_NP:"pila",PILA_FAM_PK:"pila",SMEAG_CAPITAL:"smeag-capital",SMEAG_ENCANTO:"smeag-encant",SMEAG_ENCANTO_FAM:"smeag-encant",SMEAG_ENCANTO_HAPPY:"smeag-encant",STARGATE:"stargate",TALK:"talk-academy",TARGET:"target",WALES:"wales",WE_ILOILO:"we-academy-iloilo",WINNING:"winning-english-city"};
+  // 学校名の読み方（学校名で探すときに、カタカナ・ひらがなでも見つかるように。読みは学校詳細のタイトル統一案から）
+  var SCHOOL_KANA = {"3d-academy":"スリーディー","acti-labo":"アクティラボ","aj-eco":"エーアンドジェー エコ","bcebu":"ビーセブ","beci-city":"ベシ シティ","beci-coffee":"ベシ イーオーピー","beci-sparta":"ベシ スパルタ","brilliant-cebu":"ブリリアントセブ","cbea":"シービーイーエー","cella-premium":"セラ プレミアム","cella-uni":"セラ ユニ","cg-banilad":"シージーアカデミー バニラッド","cg-sparta":"シージーアカデミー スパルタ","cia":"シーアイエー","ciec":"シーアイイーシー","cip":"シーアイピー","clc":"シーエルシー","cpi":"シーピーアイ","cpils":"シピルス","eg-academy":"イージーアカデミー","eroom":"イールーム","ev-academy":"イーブイアカデミー","ev-academy-lamer":"イーブイアカデミー ラメール","glc":"ジーエルシー","ibreeze":"アイブリーズ","ibreeze-prime":"アイブリーズ プライム","ims":"アイエムエス","jic-main":"ジェイアイシー チャレンジャー","jic-premium":"ジェイアイシー プレミアム","merise":"ミライズ","mk-education":"エムケー エデュケーション","monol":"モノル","philinter":"フィリンター","pila":"ピラ","pines":"パインス パインズ","smeag-capital":"エスエムイーエージー スメアグ キャピタル","smeag-encant":"エスエムイーエージー スメアグ エンカント","stargate":"スターゲート","talk-academy":"トークアカデミー","target":"ターゲット","wales":"ウェールズ","we-academy":"ウィーアカデミー クラーク","we-academy-iloilo":"ウィーアカデミー イロイロ","winning-english-city":"ウィニング イングリッシュ","boracay-coco-english":"ボラカイ ココ イングリッシュ","cboa":"シーボア セブブルーオーシャン","curious-world":"キュリアスワールド","english-fella1":"イングリッシュフェラ フェラ1","english-fella2":"イングリッシュフェラ フェラ2","first-english":"ファーストイングリッシュ"};
+  // 価格帯（1=お手頃 2=標準 3=やや高め 4=高め）。学校ページ（slug）ごと。都市ページの段階と同じもの
+  var SCHOOL_TIER = {"cip":1,"eg-academy":2,"talk-academy":2,"we-academy":1,"aj-eco":2,"beci-coffee":1,"beci-city":2,"beci-sparta":2,"jic-main":1,"jic-premium":2,"monol":1,"pines":2,"wales":2,"mk-education":1,"we-academy-iloilo":1,"acti-labo":2,"eroom":1,"bcebu":2,"cboa":2,"cia":4,"ev-academy-lamer":4,"first-english":4,"philinter":4,"qqenglish-beachfront":2,"smeag-encant":4,"winning-english-ocean":1,"3d-academy":1,"brilliant-cebu":4,"cbea":1,"cella-premium":3,"cella-uni":3,"cg-banilad":1,"cg-sparta":1,"ciec":3,"clc":4,"cpi":3,"cpils":3,"curious-world":1,"elsa":3,"english-fella1":2,"english-fella2":2,"ev-academy":4,"glc":2,"howdy":2,"ibreeze":3,"ibreeze-prime":3,"ims":2,"merise":4,"pila":3,"qqenglish-itpark":2,"smeag-capital":1,"stargate":1,"target":1,"winning-english-city":2,"boracay-coco-english":2};
+  var TIER_KEY = { GENIUS: 2 };   // 学校ページがない学校
+  var TIER_LABEL = { 1: "コスト優先", 2: "比較的安め", 3: "中価格帯〜やや高め", 4: "高価格帯" };
+  function tierOf(k) { return TIER_KEY[k] || SCHOOL_TIER[SCHOOL_PAGE[k]] || 0; }
+  function yenMark(t) { return new Array(t + 1).join("¥"); }
   function pageUrl(k) { return SCHOOL_PAGE[k] ? "https://cebu-buddy.com/school/" + SCHOOL_PAGE[k] + "/" : ""; }
   function detailLink(s) { var u = pageUrl(s.key); return u ? '<a class="dl" href="' + u + '" target="_blank" rel="noopener">学校詳細 ›</a>' : ""; }
   function renderSchoolLink() {
@@ -1011,6 +1110,8 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     try { if (window.parent !== window) window.parent.postMessage({ type: "sim-height", height: h }, "*"); } catch (e) { /* 通知できない環境では、何もしない */ }
   }
   if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  // 学校を選んだとき、埋め込み先のページでもツールの先頭へ戻す（ページ側が sim-top を受け取ってスクロールする）
+  function toTop() { try { if (window.parent !== window) window.parent.postMessage({ type: "sim-top" }, "*"); } catch (e) { /* 何もしない */ } }
   window.addEventListener("load", postHeight);
 
   function toast(t) { var el = $id("toast"); el.textContent = t; el.classList.add("show"); setTimeout(function () { el.classList.remove("show"); }, 1800); }
@@ -1033,54 +1134,106 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
   // ---- 学校さがし（ステップ式の入口: ?mode=finder）。エリア → 期間 → 予算 → 学校 ----
   var IMG_BASE = "https://cebu-buddy.com/wp-content/uploads/";
   var SCHOOL_IMG = {"aj-eco":"2025/01/AJ-eco55-1024x768.jpg","bcebu":"2023/12/IMG_0244-1024x768.jpg","beci-city":"2024/01/group_class-2-1024x646.jpg","beci-coffee":"2024/02/BECI-cafe-top-1024x768.jpg","beci-sparta":"2024/01/beci-sparta4-1024x768.jpg","boracay-coco-english":"2024/11/boracay-coco6-1024x682.jpg","brilliant-cebu":"2025/04/brilliantcebu-facility2-1024x768.jpg","cbea":"2026/01/main1.jpg","cboa":"2023/12/CBOA-top-1024x768.jpg","cella-premium":"2023/12/Dining-Room-2-1024x683.jpg","cella-uni":"2023/12/cella_uni_top.webp","cg-banilad":"2023/12/cg-top-1024x768.jpg","cg-sparta":"2024/01/cg-sparta-1024x768.jpg","cia":"2023/12/CIA-top-1024x768.webp","ciec":"2023/12/ciec-top-1024x768.webp","cip":"2024/01/IMG_3186-1024x683.jpg","clc":"2023/12/clc-top-1024x768.jpg","cpi":"2023/12/CPI-top-1024x768.webp","curious-world":"2024/06/curious-front-1024x683.webp","eg-academy":"2024/01/スクールビルディング1-1024x768.jpg","english-fella1":"2025/04/fella1-pool2-1024x768.jpg","english-fella2":"2023/12/english-fella2-top-1024x747.webp","eroom":"2024/09/outside2-eroom-1024x768.jpg","ev-academy":"2023/12/ev-academy-top-1024x768.webp","ev-academy-lamer":"2025/07/ev-lamer-campus2-1024x768.jpg","first-english":"2023/12/first-english-top-1024x768.jpg","glc":"2023/12/glc-top-1024x724.webp","ibreeze-prime":"2024/09/IB2-entrance-1024x768.jpg","ims":"2026/04/ims-pool4-1024x768.jpg","jic-main":"2025/04/JIC-top-1024x607.jpg","jic-premium":"2024/09/outside-JIC-premium-1024x683.jpg","merise":"2023/12/merise-top-1024x536.webp","mk-education":"2024/09/mk-entrance2-1024x768.jpg","monol":"2026/05/building-monol1-1024x768.jpg","philinter":"2023/12/philinter-top-1024x683.webp","pila":"2024/06/PILAedu88-1024x768.jpg","pines":"2024/02/Building-6-1024x683.jpg","smeag-capital":"2023/12/smeag-capital-top.jpg","smeag-encant":"2023/12/smeag-encant-top-1024x768.jpg","stargate":"2024/09/stargate-main-1024x684.webp","talk-academy":"2024/05/Talk-academy-top-1024x768.jpg","target":"2025/04/target-inside1-1024x659.jpg","wales":"2026/03/wales-bulding-1024x768.jpg","we-academy":"2023/12/we-academy-top-1024x768.jpeg","we-academy-iloilo":"2024/09/building.jpg","winning-english-city":"2023/12/winning-top-1024x768.jpg"};
-  var AREA_LABEL = { cebu: "セブ市", mactan: "マクタン島", clark: "クラーク", baguio: "バギオ", other: "その他" };
+  var AREA_LABEL = { cebu: "セブ島", mactan: "マクタン島", clark: "クラーク", baguio: "バギオ", other: "その他" };
   var FINDER = q0.get("mode") === "finder" && !LOCK;
-  var finderOn = false, fs = { area: null, period: null, budget: "all" }, finderCache = {}, fShown = 1;
+  if (q0.get("embed") === "1") document.body.classList.add("embed");   // 固定ページなどに埋め込むとき: ページ側に見出しがあるので、ツールの見出しを隠す
+  var finderOn = false, fs = { area: "cebu", period: "w4", tiers: [1, 2], more: false, pick: "", pickW: 0 }, finderCache = {};
+  // エリアの色は、都市ページと同じ（ct=濃い色 cc=中間の色 cl=薄い色）。「こだわらない」はサイトのティール
+  var AREA_COLOR = {
+    cebu: { ct: "#0549AE", cc: "#6BA5D3", cl: "#EEF4FA" }, mactan: { ct: "#0E8EA7", cc: "#58BBCE", cl: "#E9F6F9" },
+    clark: { ct: "#B13857", cc: "#DF6C97", cl: "#FBEFF3" }, baguio: { ct: "#067153", cc: "#6BB9A3", cl: "#EAF5F1" },
+    other: { ct: "#745C44", cc: "#A89785", cl: "#F3EFEA" }, all: { ct: "#3A938C", cc: "#86C7C2", cl: "#E7F4F3" }
+  };
   function imgOf(k) { var s = SCHOOL_PAGE[k], p = s && SCHOOL_IMG[s]; return p ? encodeURI(IMG_BASE + p) : ""; }
-  function finderResults() {
-    var ck = [fs.area, fs.period, rate.value, today].join("|");
-    if (!finderCache[ck]) finderCache[ck] = C.findSchools(ENV, { area: fs.area, period: fs.period }, rate.value, today);
+  // その期間の全エリアの結果を1回だけ計算し、エリアは絞り込みで出す（エリアの学校数と一覧の数がそろう）
+  function finderAll() {
+    var ck = [fs.period, rate.value, today].join("|");
+    if (!finderCache[ck]) finderCache[ck] = C.findSchools(ENV, { area: "all", period: fs.period }, rate.value, today);
     return finderCache[ck];
   }
-  function tile(k, v, label, sub, on, off) {
-    return '<button type="button" class="fb2" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (!!on) + '"' + (off ? " disabled" : "") + "><b>" + esc(label) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</button>";
+  function finderResults() { var all = finderAll(); return fs.area === "all" ? all : all.filter(function (r) { return r.area === fs.area; }); }
+  function tierName(t) { return TIER_LABEL[t].replace("〜", "〜<wbr>"); }
+  function tile(k, v, label, sub, on, off, st, mark) {
+    return '<button type="button" class="fb2" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (!!on) + '"' + (off ? " disabled" : "") + (st ? ' style="' + st + '"' : "") + ">" +
+      (mark ? '<span class="ym" aria-hidden="true">' + mark + "</span>" : "") + "<b>" + label + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</button>";
   }
-  function schoolCard(r) {
-    var u = pageUrl(r.key), im = imgOf(r.key), q = r.qt, local = "";
-    if (q.localPhp > 0 && !q.localPending && !q.localUnknown && !q.localInYen && !q.localIncluded) local = '<span class="fs">現地払い（別）≒ ' + yen(q.localYen) + "</span>";
-    return '<div class="fc"><div class="fi" aria-hidden="true"' + (im ? " style=\"background-image:url('" + im + "')\"" : "") + '></div><div class="fbd">' +
-      '<span class="fa">' + esc(AREA_LABEL[r.area] || "") + '</span><span class="fn">' + esc(r.label) + "</span>" +
-      '<span class="fp"><small>' + r.weeks + "週間</small>" + yen(r.totalYen) + "〜</span>" +
-      '<span class="fs">最安の組み合わせ: ' + esc(r.courseName) + "／" + esc(r.roomName) + "</span>" + local +
-      '<span class="fbtn"><button type="button" class="fpk" data-pick="' + esc(r.key) + '">この学校で見積もる</button>' + (u ? '<a class="fdl" href="' + u + '" target="_blank" rel="noopener">学校詳細 ›</a>' : "") + "</span></div></div>";
+  // 選ぶ前は白い札＋下に都市の色の細い線。選ぶとその都市の色で塗る
+  function areaStyle(id, on) { var c = AREA_COLOR[id]; return on ? "background:" + c.ct + ";border-color:" + c.ct + ";color:#fff" : "background:#fff;border-color:#E6DFD3;color:var(--ink);box-shadow:inset 0 -3px 0 " + c.cc; }
+  function areaTag(id) { var c = AREA_COLOR[id] || AREA_COLOR.other; return '<span class="fa" style="color:' + c.ct + ";background:" + c.cl + '">' + esc(AREA_LABEL[id] || "") + "</span>"; }
+  function localLine(q) {
+    if (q.localPhp > 0 && !q.localPending && !q.localUnknown && !q.localInYen && !q.localIncluded) return "現地払い（別）≒ " + yen(q.localYen);
+    return q.localIncluded ? "" : "現地払いは学校詳細でご確認ください";
+  }
+  // 学校のカード（一覧と、学校名で選んだときの両方で使う）。weeksHtml は、学校名で選んだときの週数の切り替え
+  function cardBody(key, label, area, r, weeksHtml, clear) {
+    var u = pageUrl(key), t = tierOf(key), loc = localLine(r.qt);
+    return '<div class="fbd"><span class="fas">' + areaTag(area) + (t ? '<span class="ftg">' + yenMark(t) + " " + esc(TIER_LABEL[t]) + "</span>" : "") +
+      (clear ? '<button type="button" class="fclr" data-k="unpick">× 選び直す</button>' : "") + "</span>" +
+      '<div class="fnr"><h3 class="fn">' + esc(label) + "</h3>" + (u ? '<a class="fdl" href="' + u + '" target="_blank" rel="noopener">学校詳細を見る ›</a>' : "") + "</div>" + (weeksHtml || "") +
+      '<p class="fp"><small>' + r.weeks + "週間</small>" + yen(r.totalYen) + '<small class="t">〜</small></p>' +
+      '<p class="fs"><span class="l">最安の組み合わせ</span><br>' + esc(r.courseName) + "／" + esc(r.roomName) + (loc ? "<br>" + loc : "") + "</p>" +
+      '<div class="fgo"><button type="button" class="fpk" data-pick="' + esc(key) + '" data-w="' + r.weeks + '">コースを選んで見積もる</button></div></div>';
+  }
+  function imgHtml(key, label) { var im = imgOf(key); return im ? '<img class="fimg" src="' + im + '" alt="" loading="lazy" decoding="async">' : '<div class="fimg noimg" aria-hidden="true">' + esc(label) + "</div>"; }
+  function schoolCard(r) { return '<article class="fc">' + imgHtml(r.key, r.label) + cardBody(r.key, r.label, r.area, r) + "</article>"; }
+  // 学校名で選んだ学校: 9つの週数のうち、その学校で金額が出る週数
+  var pickCache = {};
+  function pickWeeks(key) {
+    var ck = [key, rate.value, today].join("|");
+    if (!pickCache[ck]) {
+      var c = choices.filter(function (x) { return x.key === key; })[0], ws = c ? C.getWeeks(ENV, { key: key, campusId: c.campusId }, today) : [], out = {};
+      C.PERIODS.forEach(function (p) { if (ws.indexOf(p.rep) < 0) return; var b = C.cheapest(ENV, key, p.rep, rate.value, today); if (b && !b.noRate) out[p.rep] = b; });
+      pickCache[ck] = out;
+    }
+    return pickCache[ck];
+  }
+  function renderPick() {
+    var el = $id("fpick");
+    if (!fs.pick) { el.hidden = true; el.innerHTML = ""; return; }
+    var c = choices.filter(function (x) { return x.key === fs.pick; })[0]; if (!c) { el.hidden = true; return; }
+    el.hidden = false;
+    if (rate.status === "idle" || rate.status === "loading") { el.innerHTML = '<div class="fbd"><p class="fs">為替レートを取得しています…</p></div>'; return; }
+    var pw = pickWeeks(fs.pick), ws = Object.keys(pw).map(Number);
+    if (!ws.length) { el.innerHTML = '<div class="fbd"><h3 class="fn">' + esc(c.label) + '</h3><p class="fs">この学校の金額は、ここでは出せません。LINE でお問い合わせください。</p><button type="button" class="fclr" data-k="unpick" style="margin-left:0">× 選び直す</button></div>'; return; }
+    if (ws.indexOf(fs.pickW) < 0) fs.pickW = ws.indexOf(+fs.period.slice(1)) >= 0 ? +fs.period.slice(1) : ws[0];
+    var b = pw[fs.pickW], r = { weeks: fs.pickW, totalYen: b.totalYen, courseName: b.courseName, roomName: b.roomName, qt: b.qt };
+    var wk = '<div class="fwk" role="group" aria-label="期間">' + ws.map(function (w) { return '<button type="button" data-k="pickw" data-v="' + w + '" aria-pressed="' + (w === fs.pickW) + '">' + w + "週</button>"; }).join("") + "</div>";
+    el.innerHTML = imgHtml(fs.pick, c.label) + cardBody(fs.pick, c.label, C.areaGroupOf(ENV, fs.pick), r, wk, true);
+  }
+  var NOTES = ["金額は、各学校・その期間で、成人1名の単身留学のいちばん安いコースと部屋の組み合わせです。", "為替は過去1週間の最安値で計算した目安です。", "航空券・保険・お小遣いは含みません。", "期間限定のキャンペーンや長期割引は反映していない場合があるため、こちらよりお安くなる可能性もあります。"];
+  function step(n, last, title, body) {
+    return '<div class="fstep' + (last ? " last" : "") + '"><div class="fnum"><i>' + n + '</i></div><div class="fbody">' + title + body + "</div></div>";
   }
   function renderFinder() {
-    var counts = C.areaCounts(ENV, today), step = !fs.area ? 1 : !fs.period ? 2 : 3, h = "";
-    var nw = step > fShown ? step : 0; fShown = step;   // 新しく出た段だけ動かす（ほかの段は、選び直しても動かさない）
-    var cls = function (k, done) { return "fsec" + (done ? " d" : "") + (k === nw ? " in" : "") + (k === nw - 1 ? " grow" : ""); };
-    // 選ぶたびに次の段が下に出て、左の縦のバーが伸びる（済んだ段はティール）
-    h += '<div class="' + cls(1, fs.area) + '"><div class="fq"><i>1</i>行きたいエリアを選ぶ</div><div class="fgrid">' +
-      C.AREA_GROUPS.map(function (g) { return tile("area", g.id, g.label, counts[g.id] + "校", fs.area === g.id); }).join("") +
-      tile("area", "all", "こだわらない", counts.all + "校", fs.area === "all") + "</div></div>";
-    if (fs.area) {
-      h += '<div class="' + cls(2, fs.period) + '"><div class="fq"><i>2</i>期間を選ぶ</div><div class="fgrid">' + C.PERIODS.map(function (p) { return tile("period", p.id, p.label, "", fs.period === p.id); }).join("") + "</div></div>";
-    }
-    if (fs.period) {
-      h += '<div class="' + cls(3, false) + '"><div class="fq"><i>3</i>予算の上限を選ぶ</div><p class="fnote" style="margin:-2px 0 8px">授業料・寮費など、日本でお支払いする費用の上限です。現地でのお支払いは別に表示します。</p>';
-      if (rate.status === "idle" || rate.status === "loading") {
-        h += '<div class="fmsg" role="status">為替レートを取得しています…</div></div>';
-      } else {
-        var res = finderResults(), bands = C.BUDGETS[fs.period], cnt = function (b) { return res.filter(function (r) { return r.totalYen <= b * 10000; }).length; };
-        h += '<div class="fgrid">' + bands.map(function (b) { var n = cnt(b); return tile("budget", String(b), "〜" + b + "万円", n + "校", fs.budget === String(b), n === 0); }).join("") + tile("budget", "all", "上限なし", res.length + "校", fs.budget === "all") + "</div></div>";
-        var list = fs.budget === "all" ? res : res.filter(function (r) { return r.totalYen <= (+fs.budget) * 10000; });
-        h += '<div class="fq" style="margin-top:20px"><i>✓</i>条件に合う学校　' + list.length + "校（安い順）</div>";
-        if (rate.status === "fail") h += '<div class="fmsg">為替レートを取得できなかったため、一部の学校の金額を表示できません。時間をおいて、ページを再読み込みしてください。</div>';
-        if (!list.length) h += '<div class="fmsg"><p>この条件に合う学校は見つかりませんでした。予算を上げるか、期間・エリアを変えてみてください。</p>' + lineBtn("条件に合う学校をLINEで相談する") + "</div>";
-        else h += '<div class="fres">' + list.map(schoolCard).join("") + '</div><p class="fnote">金額は、各学校・その期間で、成人1名の単身留学のいちばん安いコースと部屋の組み合わせです（お子様向け・通学のみのプランは除く）。為替は過去1週間の最安値で計算した目安です。「この学校で見積もる」から、コースや部屋を変えて詳しく見積もれます。</p>';
+    renderPick();
+    var busy = rate.status === "idle" || rate.status === "loading", all = busy ? [] : finderAll(), h = "";
+    var inArea = function (id) { return id === "all" ? all : all.filter(function (r) { return r.area === id; }); };
+    var areas = C.AREA_GROUPS.map(function (g) { return g.id; }).concat(["all"]);
+    h += step(1, false, '<h2 class="fh">行きたいエリアを選ぶ</h2>', '<div class="fgrid farea">' + areas.map(function (id) {
+      var on = fs.area === id; return tile("area", id, esc(id === "all" ? "こだわらない" : AREA_LABEL[id]), busy ? "–" : inArea(id).length + "校", on, false, areaStyle(id, on));
+    }).join("") + "</div>");
+    h += step(2, false, '<h2 class="fh">期間を選ぶ</h2>', '<div class="fgrid fper">' + C.PERIODS.map(function (p) { return tile("period", p.id, esc(p.label), "", fs.period === p.id); }).join("") + "</div>");
+    var res = busy ? [] : finderResults(), cnt = function (t) { return res.filter(function (r) { return tierOf(r.key) === t; }).length; };
+    h += step(3, true, '<h2 class="fh">価格帯を選ぶ<small>いくつでも選べます</small></h2><p class="fsub">学校の料金・設備・環境から、当社が4つに分けています。結果は金額の安い順に出ます。</p>',
+      '<div class="fgrid ftier">' + [1, 2, 3, 4].map(function (t) { return tile("tier", String(t), tierName(t), busy ? "–" : cnt(t) + "校", fs.tiers.indexOf(t) >= 0, false, "", yenMark(t)); }).join("") +
+      tile("tier", "all", "こだわらない", busy ? "–" : res.length + "校", !fs.tiers.length) + "</div>");
+    var list = !fs.tiers.length ? res : res.filter(function (r) { return fs.tiers.indexOf(tierOf(r.key)) >= 0; });
+    var names = fs.tiers.slice().sort().map(function (t) { return TIER_LABEL[t]; }).join("／") || "価格帯こだわらない";
+    var cond = (fs.area === "all" ? "エリアこだわらない" : AREA_LABEL[fs.area]) + "・" + fs.period.slice(1) + "週・" + names;
+    h += '<div class="fresh"><div class="frhead"><h2 class="frh">条件に合う学校 <span>' + (busy ? "–" : list.length) + "</span>校<small>安い順</small></h2>" + '<p class="fcond">' + esc(cond) + "</p></div>";
+    if (busy) h += '<p class="fmsg" role="status">為替レートを取得しています…</p>';
+    else {
+      if (rate.status === "fail") h += '<p class="fmsg">為替レートを取得できなかったため、一部の学校の金額を表示できません。時間をおいて、ページを再読み込みしてください。</p>';
+      if (!list.length) h += '<div class="fmsg"><p style="margin:0 0 10px">この条件に合う学校は見つかりませんでした。価格帯を「こだわらない」にするか、期間・エリアを変えてみてください。</p>' + lineBtn("条件に合う学校をLINEで相談する") + "</div>";
+      else {
+        // 最初は9校まで（スマホで一覧が長くなりすぎないように）。残りはボタンで開く
+        var FIRST = 9, cut = !fs.more && list.length > FIRST + 2;
+        h += '<div class="fres">' + (cut ? list.slice(0, FIRST) : list).map(schoolCard).join("") + "</div>";
+        if (cut) h += '<p class="fmore"><button type="button" data-k="more">残りの' + (list.length - FIRST) + "校を見る</button></p>";
       }
+      h += '<dl class="fnotes">' + NOTES.map(function (t, i) { return "<dt>注" + (i + 1) + "）</dt><dd>" + t + "</dd>"; }).join("") + "</dl>";
     }
-    h += '<p class="fnote"><button type="button" class="linkbtn" data-k="direct">学校名から直接選ぶ ›</button></p>';
-    $id("finderBody").innerHTML = h;
+    $id("finderBody").innerHTML = h + "</div>";
   }
   // 学校さがしから学校を選んで来たときは「学校を選ぶ」の欄を隠し、写真と学校名だけ見せる（番号は1つずつ繰り上げる）
   function setPicked(on) {
@@ -1088,21 +1241,53 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     document.querySelectorAll(".step .lab i").forEach(function (el) { if (!el.dataset.n) el.dataset.n = el.textContent; el.textContent = on ? Math.max(1, +el.dataset.n - 1) : el.dataset.n; });
   }
   function enterFinder() { finderOn = true; sel = {}; document.body.classList.add("finding"); setPicked(false); $id("finder").hidden = false; $id("backf").hidden = true; update(); }
-  function leaveFinder(s) { finderOn = false; sel = s; document.body.classList.remove("finding"); setPicked(true); $id("finder").hidden = true; $id("backf").hidden = false; $id("filter").value = ""; renderSchools(); update(); window.scrollTo(0, 0); }
+  function leaveFinder(s) { finderOn = false; sel = s; document.body.classList.remove("finding"); setPicked(true); $id("finder").hidden = true; $id("backf").hidden = false; $id("filter").value = ""; renderSchools(); update(); window.scrollTo(0, 0); toTop(); }
   $id("finder").addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
+    var sk = b.getAttribute("data-school");
+    if (sk) { var c0 = choices.filter(function (x) { return x.key === sk; })[0]; fs.pick = sk; fs.pickW = 0; $id("fsq").value = c0 ? c0.label : ""; showSug(""); renderPick(); return; }
     var k = b.getAttribute("data-k"), v = b.getAttribute("data-v"), pk = b.getAttribute("data-pick");
     if (pk) {
-      var hit = finderResults().filter(function (r) { return r.key === pk; })[0];
-      var c = choices.filter(function (x) { return x.key === pk; })[0];
-      if (hit && c) leaveFinder({ key: pk, campusId: c.campusId, weeks: hit.weeks, courseId: hit.courseId, roomId: hit.roomId });
+      var w = +b.getAttribute("data-w"), c = choices.filter(function (x) { return x.key === pk; })[0];
+      var hit = (fs.pick === pk && pickWeeks(pk)[w]) || finderAll().filter(function (r) { return r.key === pk; })[0];
+      if (hit && c) leaveFinder({ key: pk, campusId: c.campusId, weeks: w, courseId: hit.courseId, roomId: hit.roomId });
       return;
     }
-    if (k === "direct") { leaveFinder({}); return; }
-    if (k === "area") fs.area = v; else if (k === "period") { fs.period = v; fs.budget = "all"; } else if (k === "budget") fs.budget = v;
+    if (!k) return;
+    if (k === "unpick") { fs.pick = ""; $id("fsq").value = ""; renderPick(); $id("fsq").focus(); return; }
+    if (k === "pickw") { fs.pickW = +v; renderPick(); return; }
+    if (k === "more") { fs.more = true; renderFinder(); return; }
+    fs.more = false;
+    if (k === "area") fs.area = v; else if (k === "period") fs.period = v;
+    else if (k === "tier") { if (v === "all") fs.tiers = []; else { var t = +v, i = fs.tiers.indexOf(t); if (i >= 0) fs.tiers.splice(i, 1); else fs.tiers.push(t); } }
     renderFinder();
   });
   $id("backFinder").addEventListener("click", enterFinder);
+  // ---- 学校名で探す（学校が決まっている人の入口） ----
+  // 英字・カタカナ・ひらがな、どれで打っても見つかるようにそろえる（ひらがな→カタカナ、空白・記号を外す）
+  function norm(t) { return String(t || "").toLowerCase().replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).replace(/[\s・'’.&\-_/（）()]/g, ""); }
+  function schoolHits(q) {
+    var n = norm(q); if (!n) return [];
+    return choices.filter(function (c) {
+      if (C.FAMILY_KEYS.indexOf(c.key) >= 0) return false;   // 家族の合計額のプランは、学校を選んだあとに選ぶ
+      return norm(c.label).indexOf(n) >= 0 || norm(c.key).indexOf(n) >= 0 || norm(SCHOOL_KANA[SCHOOL_PAGE[c.key]] || "").indexOf(n) >= 0;
+    }).slice(0, 8);
+  }
+  var sugOn = -1;
+  function showSug(q) {
+    var ul = $id("fsl"), hits = schoolHits(q); sugOn = -1;
+    if (!norm(q)) { ul.hidden = true; ul.innerHTML = ""; $id("fsq").setAttribute("aria-expanded", "false"); return; }
+    ul.innerHTML = hits.length ? hits.map(function (c) { return '<li><button type="button" data-school="' + esc(c.key) + '">' + esc(c.label) + "<small>コースを選んで見積もる ›</small></button></li>"; }).join("")
+      : '<li class="none">見つかりませんでした。英字（例: PINES）でもお試しください。ここにない学校は LINE でお問い合わせください。</li>';
+    ul.hidden = false; $id("fsq").setAttribute("aria-expanded", "true");
+  }
+  $id("fsq").addEventListener("input", function (e) { if (fs.pick) { fs.pick = ""; renderPick(); } showSug(e.target.value); });
+  $id("fsq").addEventListener("keydown", function (e) {
+    var bs = $id("fsl").querySelectorAll("button"); if (!bs.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sugOn = (sugOn + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach(function (x, i) { x.classList.toggle("on", i === sugOn); }); }
+    else if (e.key === "Enter") { e.preventDefault(); bs[sugOn >= 0 ? sugOn : 0].click(); }
+    else if (e.key === "Escape") { $id("fsl").hidden = true; }
+  });
 
   // ---- 操作 ----
   $id("filter").addEventListener("input", renderSchools);
