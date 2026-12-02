@@ -365,14 +365,16 @@ function calcQuote(S, input){
   const toYen = a => S.currency==="JPY" ? round(a) : round(a*rate);
   const people = persons || [{segments, waive:false}];
   const items = [];
-  const add = (pk,it)=>{ if (persons){ it.id=`p${pk}:`+it.id; it.person=pk; } items.push(it); };
+  const add = (pk,it)=>{ if (persons){ if (it.key==="tuition" && famRoomSh && famRoomSh[pk]) return; it.id=`p${pk}:`+it.id; it.person=pk; } items.push(it); };
   const famShared = people.map(()=>false);
+  if (persons){ const fr=famRoomShared(people.map(pp=>pp.segments[0])); fr.forEach((v,pk)=>{ if(v) famShared[pk]=true; }); var famRoomSh=fr; } else var famRoomSh=people.map(()=>false);
   if (persons && S.famPkgOnce){ let seen=false; people.forEach((pp,pk)=>{ const c=pp.segments[0]&&pp.segments[0].course; if (c && c.famPkg){ if (seen) famShared[pk]=true; seen=true; } }); }
   const efOf = (pp,pk) => { const g0=pp.segments[0], r=g0 && g0.room; if (pk!==undefined && famShared[pk]) return 0; if (g0 && g0.stayOnly && S.stayOnlyNoEnroll) return 0; if (g0 && g0.course && g0.course.noEnroll) return 0;
     return (r && r.enrollFee!==undefined) ? r.enrollFee : S.enrollFee; };
   if (persons && S.enrollFee>0){
     const def=people.filter((pp,pk)=>!pp.waive && efOf(pp,pk)>0).length, qn = qty.enroll!==undefined ? qty.enroll : def;
-    items.push({id:"enroll", key:"enroll", unitAmt:S.enrollFee, qty:qn, defQty:def, amt:S.enrollFee*qn});
+    const ue=(people.map((pp,pk)=>pp.waive?0:efOf(pp,pk)).find(x=>x>0)) || S.enrollFee;
+    items.push({id:"enroll", key:"enroll", unitAmt:ue, qty:qn, defQty:def, amt:ue*qn});
   }
   people.forEach((pp,pk)=>{
     if (!persons && efOf(pp,pk)>0 && !pp.waive) add(pk,{id:"enroll", key:"enroll", amt:efOf(pp,pk)});
@@ -387,6 +389,7 @@ function calcQuote(S, input){
         const tw=pp.segments.reduce((a,x)=>a+x.weeks,0), tt=wpLookup(S, g.course.matrix, g.room.id, tw);
         if (tt!==undefined && tw<=S.maxWeeks) amt = tt/tw*g.weeks;
       }
+      if (famRoomSh[pk]) amt = 0;
       if (g.stayOnly && S.stayOnlyDiscountPerWeek && S.weekPrices) amt -= S.stayOnlyDiscountPerWeek*g.weeks;
       if (g.room.perWeek) amt += g.room.perWeek*g.weeks;
       if (S.roundTotal || (S.roundShortTotal && g.weeks<=3)) amt = Math.round(amt+1e-9);
@@ -817,7 +820,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     <a class="btn line" id="cmpLine" target="_blank" rel="noopener">見積詳細をLINEで聞く</a>
   </section>
 
-  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-12-01 時点</p>
+  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-12-02 時点</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
