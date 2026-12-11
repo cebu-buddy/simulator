@@ -820,7 +820,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     <a class="btn line" id="cmpLine" target="_blank" rel="noopener">見積詳細をLINEで聞く</a>
   </section>
 
-  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-12-02 時点</p>
+  <p class="foot">セブ島留学バディー ／ 料金データ: 2026-12-11 時点</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -854,10 +854,10 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
 
   function storage() { try { return window.localStorage; } catch (e) { return null; } }
 
-  // ---- 為替（過去1週間の最安値） ----
+  // ---- 為替（過去1か月の最安値） ----
   function fetchLowRate() {
     rate.status = "loading"; update();
-    var end = new Date(), start = new Date(); start.setDate(end.getDate() - 7);
+    var end = new Date(), start = new Date(); start.setMonth(end.getMonth() - 1);
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);   // 8秒で、取得失敗にする
     return fetch("https://api.frankfurter.dev/v1/" + ymd(start) + ".." + ymd(end) + "?base=USD&symbols=JPY", ctl ? { signal: ctl.signal } : undefined)
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -865,7 +865,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
         var days = Object.keys(j.rates || {}).map(function (d) { return [d, j.rates[d].JPY]; }).filter(function (x) { return x[1] > 0; });
         if (!days.length) throw new Error("no data");
         var low = days.reduce(function (a, b) { return b[1] < a[1] ? b : a; });
-        rate = { status: "ok", value: low[1], info: "過去1週間の最安値" };
+        rate = { status: "ok", value: low[1], info: "過去1か月の最安値" };
       })
       .catch(function () { rate = { status: "fail", value: null, info: "" }; })
       .then(function () { clearTimeout(timer); })
@@ -1203,7 +1203,7 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     var wk = '<div class="fwk" role="group" aria-label="期間">' + ws.map(function (w) { return '<button type="button" data-k="pickw" data-v="' + w + '" aria-pressed="' + (w === fs.pickW) + '">' + w + "週</button>"; }).join("") + "</div>";
     el.innerHTML = imgHtml(fs.pick, c.label) + cardBody(fs.pick, c.label, C.areaGroupOf(ENV, fs.pick), r, wk, true);
   }
-  var NOTES = ["金額は、各学校・その期間で、成人1名の単身留学のいちばん安いコースと部屋の組み合わせです。", "為替は過去1週間の最安値で計算した目安です。", "航空券・保険・お小遣いは含みません。", "期間限定のキャンペーンや長期割引は反映していない場合があるため、こちらよりお安くなる可能性もあります。"];
+  var NOTES = ["金額は、各学校・その期間で、成人1名の単身留学のいちばん安いコースと部屋の組み合わせです。", "為替は過去1か月の最安値で計算した目安です。", "航空券・保険・お小遣いは含みません。", "期間限定のキャンペーンや長期割引は反映していない場合があるため、こちらよりお安くなる可能性もあります。"];
   function step(n, last, title, body) {
     return '<div class="fstep' + (last ? " last" : "") + '"><div class="fnum"><i>' + n + '</i></div><div class="fbody">' + title + body + "</div></div>";
   }
