@@ -47,6 +47,8 @@ input[type=search]{margin-bottom:8px;min-height:44px;font-size:15px}
 .total .num{font-size:clamp(28px,11vw,46px);font-weight:700;letter-spacing:.01em;line-height:1.2;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .total .num #totalNum{white-space:nowrap;background:linear-gradient(transparent 90%,rgba(255,197,92,.6) 90%);padding:0 4px}
 .total .ap{font-size:.45em;font-weight:700;margin-right:.3em}
+.total .py{margin:10px 0 0;font-size:13px;line-height:1.6;font-weight:500}.total .py b{font-size:15px;font-weight:700}.total .py span{display:inline-block;white-space:nowrap}
+@media (max-width:480px){.total .py{margin-inline:-10px;font-size:11px}}
 .total .off{display:inline-block;margin-top:4px;background:#fff;color:var(--pink);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
 .rows{margin:14px 0 0;padding:0;list-style:none}
 .rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
@@ -674,6 +676,36 @@ const SimCore = (() => {
     } catch (err) { return bad("invalid"); }
   }
 
+  const PRICE_YEARS = {
+    CIA: "2027", FEGC: "2026",
+    AJ: ["2026", "2027"], BCEBU: ["2026", "2027"], BRILLIANT: ["2026", "2027"], CBOA: ["2026", "2027"], PINES: ["2026", "2027"], CPI: ["2026", "2027"],
+    EF1: ["2026", "2027"], EF2: ["2026", "2027"], EV: ["2026", "2027"], EVLM: ["2026", "2027"], IBREEZE_MAIN: ["2026", "2027"], IBREEZE_PRIME: ["2026", "2027"],
+    PILA: ["2026", "2027"], SMEAG_CAPITAL: ["2026", "2027"], SMEAG_ENCANTO: ["2026", "2027"], CG_SPARTA: ["2026", "2027"], CG_BANILAD: ["2026", "2027"], CLC: ["2026", "2027"],
+    PHILINTER: ["2026", "2026", "2027"], THREE_D: ["2026", "2026", "2027", "2027"],
+    CELLA_PREMIUM: ["2027"], CELLA_UNI: ["2027"], COCO: ["2027", "2027"], SMEAG_ENCANTO_FAM: ["2027"], SMEAG_ENCANTO_HAPPY: ["2027"],
+    APIBECI_EOP: ["2027", "2027"], APIBECI_SPARTA: ["2027", "2027"], APIBECI_CITY: ["2027", "2027"],
+    CIEC: ["2026"], IMS: ["2026"], WALES: ["2026"], WINNING: ["2026"], JIC_CHALLENGER: ["2026", "2026"], JIC_PREMIUM: ["2026", "2026"],
+    CBEA: ["both", "both"], GLC: ["both", "both"], MONOL_MAIN: ["both", "both"], MONOL_SPARTA: ["both", "both"], CWA: ["2026", "both", "both"],
+    WE_DORM: ["2026", "both"], WE_NR: ["both", "both"], WE_ILOILO: ["both"]
+  };
+  const YEAR_NAME = { "2026": "2026年料金", "2027": "2027年新料金", both: "2026年・2027年共通料金" };
+  const jaDate = s => { const [y, m, d] = s.split("-").map(Number); return y + "年" + m + "月" + d + "日"; };
+
+  function priceYear(env, key, today) {
+    const def = PRICE_YEARS[key], s = env.SCHOOLS[key], T = s && s.priceTables;
+    const asOf = { year: null, name: today.slice(0, 4) + "年" + (+today.slice(5, 7)) + "月時点の料金", term: "", end: null, next: false };
+    if (!def || !s) return asOf;
+    if (!Array.isArray(def) || !T) { const y = Array.isArray(def) ? def[0] : def; return { year: y, name: YEAR_NAME[y], term: "", end: null, next: false }; }
+    const i = T.indexOf(eff(env, key, today)._table);
+    if (i < 0 || !def[i]) return asOf;
+    const y = def[i]; let a = i, b = i;
+    while (a > 0 && def[a - 1] === y) a--;
+    while (b < T.length - 1 && def[b + 1] === y) b++;
+    const next = b < T.length - 1, end = next ? T[b].to || null : null, from = T[a].from || null;
+    const term = y === "both" ? "" : end ? jaDate(end) + "までのお申し込み" : y === "2027" && from ? jaDate(from) + "以降のお申し込み" : "";
+    return { year: y, name: YEAR_NAME[y], term, end, next, last: T[b].to || null };
+  }
+
   const AREA_GROUPS = [
     { id: "cebu", label: "セブ島", areas: ["セブ"] },
     { id: "mactan", label: "マクタン島", areas: ["マクタン"] },
@@ -752,7 +784,7 @@ const SimCore = (() => {
   function loadLast(storage) { try { const j = JSON.parse(storage.getItem(LAST_KEY)); return j && typeof j === "object" ? j : null; } catch (e) { return null; } }
   function saveLast(storage, sel) { try { storage.setItem(LAST_KEY, JSON.stringify(sel)); } catch (e) {   } }
 
-  return { DISCOUNT_RATE, PHP_YEN, EXCLUDE_KEYS, FAMILY_KEYS, FAMILY_SIBLINGS, AREA_GROUPS, PERIODS, areaGroupOf, areaCounts, weekFor, cheapest, findSchools, shortName, MINOR_RE, NOT_SOLO_RE, listChoices, isEligible, getOptions, getRooms, getWeeks, needsRate, fixedRateOf, quote, parseParams, loadLast, saveLast, LAST_KEY };
+  return { DISCOUNT_RATE, PHP_YEN, EXCLUDE_KEYS, FAMILY_KEYS, FAMILY_SIBLINGS, AREA_GROUPS, PERIODS, areaGroupOf, areaCounts, weekFor, cheapest, findSchools, shortName, MINOR_RE, NOT_SOLO_RE, listChoices, isEligible, getOptions, getRooms, getWeeks, needsRate, fixedRateOf, priceYear, PRICE_YEARS, quote, parseParams, loadLast, saveLast, LAST_KEY };
 })();
 if (typeof module !== "undefined") module.exports = SimCore;
 
@@ -959,8 +991,10 @@ const SIM_ENV = { SCHOOLS, dom, fn: { calcQuote, calcLocal, effective, campusesO
     else if (qt.localPending || qt.localUnknown) local = '<details><summary>現地でのお支払い</summary><ul class="rows"><li><span>金額は、LINEでご案内します</span><span class="v">−</span></li></ul></details>';
     else if (qt.localRows.length) local = '<details><summary>現地でのお支払い（₱' + Math.round(qt.localPhp).toLocaleString("en-US") + ' ≒ ' + yen(qt.localYen) + '）</summary><ul class="rows">' + qt.localRows.map(function (r) { return "<li><span>" + esc(r.label) + (r.note ? '<span class="sub">' + esc(r.note) + "</span>" : "") + '</span><span class="v">₱' + Math.round(r.php).toLocaleString("en-US") + "</span></li>"; }).join("") + '<li><span><b>合計</b><span class="sub">1ペソ＝' + qt.phpRate + "円の参考換算</span></span><span class=\"v\">₱" + Math.round(qt.localPhp).toLocaleString("en-US") + "</span></li></ul></details>";
     var saved = -qt.discount5Yen;
+    var py = C.priceYear(ENV, sel.key, today);
     el.innerHTML =
-      '<div class="total"><small>費用の目安</small><div class="num"><span class="ap">約</span><span id="totalNum">' + yen(shown) + '</span></div>' + (WEB ? '<span class="off">' + yen(saved) + " おトク</span>" : "") + "</div>" +
+      '<div class="total"><small>費用の目安</small><div class="num"><span class="ap">約</span><span id="totalNum">' + yen(shown) + '</span></div>' + (WEB ? '<span class="off">' + yen(saved) + " おトク</span>" : "") +
+      '<p class="py"><b>' + esc(py.name) + "</b>" + (py.term ? "<span>（" + esc(py.term) + "）</span>" : "") + "</p></div>" +
       rateTxt + '<ul class="rows">' + rows + "</ul>" +
       local +
       '<ul class="notes">' +
